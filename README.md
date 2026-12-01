@@ -42,6 +42,8 @@ This package is the part that runs in your app: `L()` and `LTags()` for any Java
 | Official Vue 2 support | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Official Astro support | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
 
+*Checked on November 30, 2026*
+
 ## Install
 
 ```sh
