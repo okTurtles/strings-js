@@ -8,6 +8,7 @@ export function getStaticPaths () {
 const L = useTranslation(Astro.locals.locale)
 // For `<I18n locale="fr">`, which must not depend on the order in which pages are built.
 await loadTranslationTable('fr')
+const contact = L('Contact us')
 ---
 <html lang={Astro.locals.locale}>
   <body>
@@ -23,5 +24,11 @@ await loadTranslationTable('fr')
     <p><I18n id="locale-prop" locale="fr">Donate now</I18n></p>
     <p><I18n id="class-list" class:list={['a', { b: true, c: false }]}>Donate now</I18n></p>
     <p id="frontmatter-L">{L('Donate now')}</p>
+    <p id="untranslated">{contact}</p>
+    <script>
+      import { L } from '@okturtles/strings'
+
+      document.title = L('Thanks for visiting!')
+    </script>
   </body>
 </html>

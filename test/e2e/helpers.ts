@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, mkdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
@@ -10,7 +10,10 @@ export const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 export const workDir = join(repoRoot, 'test/e2e/work')
 export const tarballEnv = 'STRINGS_E2E_TARBALL'
 export const extractorEnv = 'STRINGS_E2E_EXTRACTOR'
-export const tscBin = createRequire(import.meta.url).resolve('typescript/bin/tsc')
+const require = createRequire(import.meta.url)
+export const tscBin = require.resolve('typescript/bin/tsc')
+// Through `package.json`: the `exports` of `astro` do not list `bin/astro.mjs`.
+export const astroBin = join(dirname(require.resolve('astro/package.json')), 'bin/astro.mjs')
 
 // `setup.ts` sets these variables before the test files start.
 function fromSetup (name: string): string {
@@ -44,9 +47,9 @@ export function extractStrings (app: string): void {
   assert.doesNotMatch(stderr, /❌/, stderr)
 }
 
-/** Runs `command` in `cwd` and returns its stdout. Throws if the command fails. */
-export function run (command: string, args: string[], cwd: string): string {
-  return execFileSync(command, args, { cwd, encoding: 'utf8' })
+/** Runs `command` in `cwd`, with `env` added to the environment, and returns its stdout. Throws if it fails. */
+export function run (command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv = {}): string {
+  return execFileSync(command, args, { cwd, encoding: 'utf8', env: { ...process.env, ...env } })
 }
 
 export function readText (...path: string[]): string {
