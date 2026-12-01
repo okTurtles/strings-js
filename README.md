@@ -83,9 +83,9 @@ The extractor reads source code, not running code. So follow these rules, or the
 - Call `L` by that exact name, with a string literal as the first argument. `L(message)`, ``L(`...`)``, and
   `this.L('...')` are not extracted.
 - In `.js` files and in Vue `<script>` blocks without `lang="ts"`, keep `L('...')` calls out of a script that has a
-  top-level `await`. The extractor (version 2.3.1) cannot parse such a script: it reports a syntax error and extracts
+  top-level `await`. The extractor (version 2.3.2) cannot parse such a script: it reports a syntax error and extracts
   no `L('...')` string from it. It parses TypeScript correctly.
-- In Vue templates, write the lowercase `<i18n>`, and keep one root element: the extractor (version 2.3.1) cannot
+- In Vue templates, write the lowercase `<i18n>`, and keep one root element: the extractor (version 2.3.2) cannot
   parse a template with several root elements.
 - In `.astro` files, import the component as `I18n`. Add `is:raw` when the text contains `{placeholders}`, so that
   Astro does not evaluate them.
