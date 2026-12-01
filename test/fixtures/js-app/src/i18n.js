@@ -5,6 +5,6 @@ export { L, LTags, setLanguage } from '@okturtles/strings'
 
 // Node imports JSON only with `with { type: 'json' }`, and the extractor (v2.3.2) cannot parse import attributes
 // in `.js` files, so the loader reads the file.
-const table = name => () => readFile(new URL(`../strings/${name}.json`, import.meta.url), 'utf8').then(JSON.parse)
-
-setTranslationLoaders({ fr: table('french') })
+setTranslationLoaders({
+  fr: () => readFile(new URL('../strings/french.json', import.meta.url), 'utf8').then(JSON.parse)
+})
