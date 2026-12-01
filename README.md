@@ -1,14 +1,46 @@
 # @okturtles/strings
 
-The runtime half of the [`strings`](https://github.com/okTurtles/strings) translation workflow. You write the English
-text in place, inside `L('...')` or `<i18n>...</i18n>`. The `strings` extractor collects that text into translation
-files. This library looks the text up in those files when the app runs.
+**Write your UI text right where it shows up. Translate it later in simple text files.**
 
-It gives you:
+Most i18n libraries make you invent a key like `nav.logout`, put the text in `en.json`, and write `t('nav.logout')` in
+your template. Every string lives in two places, and your templates show keys instead of words.
 
-- `L()` and `LTags()` for any JavaScript or TypeScript code;
-- an `<i18n>` component for Vue 3 and for Vue 2;
-- an `<I18n>` component for Astro.
+With okTurtles' Strings, you write the text where it normally goes:
+
+```vue
+<button><i18n>Logout</i18n></button>
+```
+
+```js
+alert(L('Your changes were saved.'))
+```
+
+Run the [`strings`](https://github.com/okTurtles/strings) extractor, and it writes every string into one `.strings`
+file per language. To translate, fill in the right side:
+
+```
+/* components/NavBar.vue */
+"Logout" = "Déconnexion";
+```
+
+No keys to invent. No build plugin. Less than 1 KB minified and gzipped.
+
+This package is the part that runs in your app: `L()` and `LTags()` for any JavaScript or TypeScript code, and
+`<i18n>` components for Vue 3, Vue 2, and Astro.
+
+## How it compares
+
+| | **Strings** | [i18next](https://www.i18next.com) | [next-intl](https://next-intl.dev) | [vue-i18n](https://vue-i18n.intlify.dev) | [react-intl](https://formatjs.github.io/docs/react-intl) | [Lingui](https://lingui.dev) | [Paraglide JS](https://paraglidejs.com) |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Write UI text where it is shown | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
+| No keys or IDs to invent | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
+| No compiler, macro, or bundler plugin | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| Extractor updates every language's file | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Translation files show where each string is used | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Zero runtime dependencies | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Official Vue 3 support | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Official Vue 2 support | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Official Astro support | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
 
 ## Install
 
