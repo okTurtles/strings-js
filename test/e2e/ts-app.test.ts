@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { before, describe, it } from 'node:test'
-import { extractStrings, prepareApp, readJson, readText, run, tscBin } from './helpers.ts'
+import { assertExtractedKeys, assertStringsFile, extractStrings, prepareApp, readJson, run, runLines, tscBin } from './helpers.ts'
 
 const spanish = {
   'Hello {name}, your account is ready.': 'Hola {name}, tu cuenta está lista.',
@@ -24,13 +24,12 @@ describe('TypeScript app (tsc, test/fixtures/ts-app)', () => {
   })
 
   it('extracts the `L()` strings of `.ts` files, also from a local translator named `L`', () => {
-    const keys = Object.keys(spanish)
-    assert.deepEqual(readJson(app, 'strings/english.json'), Object.fromEntries(keys.map(key => [key, key])))
+    assertExtractedKeys(app, Object.keys(spanish))
   })
 
   it('writes a table for each language, with the English text for the untranslated string', () => {
-    assert.match(readText(app, 'strings/french.strings'), /^\/\* MISSING TRANSLATION - main\.ts \*\/\n"Logout"/m)
-    assert.doesNotMatch(readText(app, 'strings/spanish.strings'), /MISSING TRANSLATION/)
+    assertStringsFile(app, 'french', french, { key: untranslatedInFrench, file: 'main.ts' })
+    assertStringsFile(app, 'spanish', spanish)
     assert.deepEqual(readJson(app, 'strings/french.json'), { ...french, [untranslatedInFrench]: untranslatedInFrench })
     assert.deepEqual(readJson(app, 'strings/spanish.json'), spanish)
   })
@@ -43,7 +42,7 @@ describe('TypeScript app (tsc, test/fixtures/ts-app)', () => {
     })
 
     it('translates into the language of each user while `L` stays in Spanish', () => {
-      assert.deepEqual(run(process.execPath, ['build/src/main.js'], app).trimEnd().split('\n'), [
+      assert.deepEqual(runLines(process.execPath, ['build/src/main.js'], app), [
         '3 mensajes sin leer',
         'Bienvenue\u00a0! | Bonjour Ana, votre compte est prêt. | Logout',
         '¡Bienvenido! | Hola Bruno, tu cuenta está lista. | Cerrar sesión',

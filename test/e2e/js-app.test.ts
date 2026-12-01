@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { before, describe, it } from 'node:test'
-import { extractStrings, prepareApp, readJson, readText, run } from './helpers.ts'
+import { assertExtractedKeys, assertStringsFile, extractStrings, prepareApp, readJson, runLines } from './helpers.ts'
 
 const french = {
   'Are you sure?': 'Êtes-vous sûr ?',
@@ -16,7 +16,7 @@ describe('JavaScript app (Node ESM, test/fixtures/js-app)', () => {
 
   // Prints one line per message of `src/main.js` in `lang`.
   function output (lang: string): string[] {
-    return run(process.execPath, ['src/main.js', lang], app).trimEnd().split('\n')
+    return runLines(process.execPath, ['src/main.js', lang], app)
   }
 
   before(() => {
@@ -25,15 +25,11 @@ describe('JavaScript app (Node ESM, test/fixtures/js-app)', () => {
   })
 
   it('extracts the `L()` string literals, and skips template literals and variables', () => {
-    const keys = [...Object.keys(french), untranslated]
-    assert.deepEqual(readJson(app, 'strings/english.json'), Object.fromEntries(keys.map(key => [key, key])))
+    assertExtractedKeys(app, [...Object.keys(french), untranslated])
   })
 
   it('marks the new string as missing in `french.strings`, and keeps the translations', () => {
-    const strings = readText(app, 'strings/french.strings')
-    assert.match(strings, /^\/\* MISSING TRANSLATION - main\.js \*\/\n"Logout" = "Logout";$/m)
-    assert.equal(strings.match(/MISSING TRANSLATION/g)?.length, 1)
-    for (const [key, value] of Object.entries(french)) assert.ok(strings.includes(`"${key}" = "${value}";`), key)
+    assertStringsFile(app, 'french', french, { key: untranslated, file: 'main.js' })
     assert.deepEqual(readJson(app, 'strings/french.json'), { ...french, [untranslated]: untranslated })
   })
 

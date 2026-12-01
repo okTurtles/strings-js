@@ -52,10 +52,38 @@ export function run (command: string, args: string[], cwd: string, env: NodeJS.P
   return execFileSync(command, args, { cwd, encoding: 'utf8', env: { ...process.env, ...env } })
 }
 
+/** Runs `command` like `run()`, and returns the lines of its stdout. */
+export function runLines (command: string, args: string[], cwd: string): string[] {
+  return run(command, args, cwd).trimEnd().split('\n')
+}
+
 export function readText (...path: string[]): string {
   return readFileSync(join(...path), 'utf8')
 }
 
 export function readJson (...path: string[]): unknown {
   return JSON.parse(readText(...path))
+}
+
+/** Asserts that the extractor found exactly `keys`: `strings/english.json` maps each key to itself. */
+export function assertExtractedKeys (app: string, keys: string[]): void {
+  assert.deepEqual(readJson(app, 'strings/english.json'), Object.fromEntries(keys.map(key => [key, key])))
+}
+
+/**
+ * Asserts that the extractor rewrote `strings/<language>.strings` with all of `translations` kept, and marked only
+ * `missing.key`, found in `missing.file`, as a missing translation. Without `missing`, it asserts no marker.
+ */
+export function assertStringsFile (
+  app: string,
+  language: string,
+  translations: Record<string, string>,
+  missing?: { key: string, file: string }
+): void {
+  const strings = readText(app, `strings/${language}.strings`)
+  for (const [key, value] of Object.entries(translations)) assert.ok(strings.includes(`"${key}" = "${value}";`), strings)
+  if (missing !== undefined) {
+    assert.ok(strings.includes(`/* MISSING TRANSLATION - ${missing.file} */\n"${missing.key}" = "${missing.key}";`), strings)
+  }
+  assert.equal(strings.match(/MISSING TRANSLATION/g)?.length ?? 0, missing === undefined ? 0 : 1, strings)
 }

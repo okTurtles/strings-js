@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { before, describe, it } from 'node:test'
-import { astroBin, extractStrings, prepareApp, readJson, readText, run } from './helpers.ts'
+import { assertExtractedKeys, assertStringsFile, astroBin, extractStrings, prepareApp, readJson, readText, run } from './helpers.ts'
 
 const french = {
   'Donate now': 'Faire un don',
@@ -26,14 +26,11 @@ describe('Astro site (astro build, test/fixtures/astro-site)', () => {
   })
 
   it('extracts the trimmed slot text, `is:raw` text, and `L()` in the frontmatter and in a client script', () => {
-    const keys = [...Object.keys(french), untranslated]
-    assert.deepEqual(readJson(site, 'strings/english.json'), Object.fromEntries(keys.map(key => [key, key])))
+    assertExtractedKeys(site, [...Object.keys(french), untranslated])
   })
 
   it('marks the new string as missing in `french.strings`, and keeps the translations', () => {
-    const strings = readText(site, 'strings/french.strings')
-    assert.match(strings, /^\/\* MISSING TRANSLATION - pages\/\[locale\]\/index\.astro \*\/\n"Contact us" = "Contact us";$/m)
-    assert.equal(strings.match(/MISSING TRANSLATION/g)?.length, 1)
+    assertStringsFile(site, 'french', french, { key: untranslated, file: 'pages/[locale]/index.astro' })
     assert.deepEqual(readJson(site, 'strings/french.json'), { ...french, [untranslated]: untranslated })
   })
 
