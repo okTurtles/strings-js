@@ -1,6 +1,6 @@
 {
   "name": "@okturtles/strings",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Runtime for the strings i18n workflow: L(), LTags() and i18n components for Vue and Astro",
   "keywords": [
     "i18n",
