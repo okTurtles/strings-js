@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, mkdirSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -9,6 +10,7 @@ export const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 export const workDir = join(repoRoot, 'test/e2e/work')
 export const tarballEnv = 'STRINGS_E2E_TARBALL'
 export const extractorEnv = 'STRINGS_E2E_EXTRACTOR'
+export const tscBin = createRequire(import.meta.url).resolve('typescript/bin/tsc')
 
 // `setup.ts` sets these variables before the test files start.
 function fromSetup (name: string): string {
