@@ -35,18 +35,21 @@ describe('TypeScript app (tsc, test/fixtures/ts-app)', () => {
     assert.deepEqual(readJson(app, 'strings/spanish.json'), spanish)
   })
 
-  // `tsconfig.json` is strict with `skipLibCheck: false`, and `src/type-checks.ts` has `@ts-expect-error` lines.
-  it('compiles with `tsc` against the types of the package', () => {
-    run(process.execPath, [tscBin, '-p', '.'], app)
-  })
+  describe('built with `tsc`', () => {
+    // `tsconfig.json` is strict with `skipLibCheck: false`, and `src/type-checks.ts` has `@ts-expect-error` lines,
+    // so the build also checks the types of the package.
+    before(() => {
+      run(process.execPath, [tscBin, '-p', '.'], app)
+    })
 
-  it('translates into the language of each user while `L` stays in Spanish', () => {
-    assert.deepEqual(run(process.execPath, ['build/src/main.js'], app).trimEnd().split('\n'), [
-      '3 mensajes sin leer',
-      'Bienvenue\u00a0! | Bonjour Ana, votre compte est prêt. | Logout',
-      '¡Bienvenido! | Hola Bruno, tu cuenta está lista. | Cerrar sesión',
-      'Welcome! | Hello Chen, your account is ready. | Logout',
-      'Cerrar sesión'
-    ])
+    it('translates into the language of each user while `L` stays in Spanish', () => {
+      assert.deepEqual(run(process.execPath, ['build/src/main.js'], app).trimEnd().split('\n'), [
+        '3 mensajes sin leer',
+        'Bienvenue\u00a0! | Bonjour Ana, votre compte est prêt. | Logout',
+        '¡Bienvenido! | Hola Bruno, tu cuenta está lista. | Cerrar sesión',
+        'Welcome! | Hello Chen, your account is ready. | Logout',
+        'Cerrar sesión'
+      ])
+    })
   })
 })
