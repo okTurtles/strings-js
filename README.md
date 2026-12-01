@@ -15,8 +15,9 @@ With okTurtles' Strings, you write the text where it normally goes:
 alert(L('Your changes were saved.'))
 ```
 
-Run the [`strings`](https://github.com/okTurtles/strings) extractor, and it writes every string into one `.strings`
-file per language. To translate, fill in the right side:
+Run the [`strings`](https://github.com/okTurtles/strings) extractor. It reads JavaScript and Flow (`.js`), TypeScript
+(`.ts`), Vue with HTML or Pug templates (`.vue`), HTML, Pug, and Astro files. It writes every string into one
+`.strings` file per language. To translate, fill in the right side:
 
 ```
 /* components/NavBar.vue */
@@ -35,12 +36,18 @@ This package is the part that runs in your app: `L()` and `LTags()` for any Java
 | Write UI text where it is shown | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
 | No keys or IDs to invent | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
 | No compiler, macro, or bundler plugin | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| Extractor updates every language's file | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| Translation files show where each string is used | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | Zero runtime dependencies | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Official Vue 3 support | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | Official Vue 2 support | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Official Astro support | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Extractor updates every language's file | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Translation files show where each string is used | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Extracts from TypeScript | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ |
+| Extracts from Flow | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Extracts from Vue HTML templates | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
+| Extracts from Vue Pug templates | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Extracts from Astro files | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Extracts from plain HTML and Pug files | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 *Checked on November 30, 2026*
 
