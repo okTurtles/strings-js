@@ -15,5 +15,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["src", "test/*.ts"]
+  "include": ["src", "test/*.ts", "test/e2e/*.ts"]
 }

@@ -4,6 +4,7 @@
 # build output
 dist/
 .astro/
+test/e2e/work/
 
 # dependencies
 node_modules/

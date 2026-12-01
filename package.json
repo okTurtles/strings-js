@@ -49,7 +49,9 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/astro/I18n.astro dist/astro/",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
-    "test": "node --test 'src/**/*.test.ts'",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test 'src/**/*.test.ts'",
+    "test:e2e": "node --test --test-global-setup=test/e2e/setup.ts 'test/e2e/*.test.ts'",
     "prepack": "npm run build"
   },
   "peerDependencies": {
