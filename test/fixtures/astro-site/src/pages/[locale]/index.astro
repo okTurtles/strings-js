@@ -1,0 +1,27 @@
+---
+import I18n, { LTags, loadTranslationTable, useTranslation } from '@okturtles/strings/astro'
+
+export function getStaticPaths () {
+  return ['en', 'fr', 'es'].map(locale => ({ params: { locale } }))
+}
+
+const L = useTranslation(Astro.locals.locale)
+// For `<I18n locale="fr">`, which must not depend on the order in which pages are built.
+await loadTranslationTable('fr')
+---
+<html lang={Astro.locals.locale}>
+  <body>
+    <I18n tag="h1" class="title" id="tag-class-attrs">Hello world!</I18n>
+    <p><I18n id="no-class">Donate now</I18n></p>
+    <p><I18n id="text-prop" text="Donate now" /></p>
+    <I18n is:raw tag="p" id="args" args={{ ...LTags('a'), a_: '<a href="/faq">' }}>Read {a_}the FAQ{_a}.</I18n>
+    <p>
+      <I18n id="indented">
+        Donate now
+      </I18n>
+    </p>
+    <p><I18n id="locale-prop" locale="fr">Donate now</I18n></p>
+    <p><I18n id="class-list" class:list={['a', { b: true, c: false }]}>Donate now</I18n></p>
+    <p id="frontmatter-L">{L('Donate now')}</p>
+  </body>
+</html>

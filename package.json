@@ -1,0 +1,77 @@
+{
+  "name": "@okturtles/strings",
+  "version": "0.1.0",
+  "description": "Runtime for the strings i18n workflow: L(), LTags() and i18n components for Vue and Astro",
+  "keywords": [
+    "i18n",
+    "l10n",
+    "translation",
+    "strings",
+    "vue",
+    "astro",
+    "astro-component"
+  ],
+  "homepage": "https://github.com/okTurtles/strings-js#readme",
+  "bugs": "https://github.com/okTurtles/strings-js/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/okTurtles/strings-js.git"
+  },
+  "license": "MIT",
+  "author": "okTurtles Foundation",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./vue2": {
+      "types": "./dist/vue2.d.ts",
+      "default": "./dist/vue2.js"
+    },
+    "./astro": {
+      "types": "./dist/astro/index.d.ts",
+      "default": "./dist/astro/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/astro/I18n.astro dist/astro/",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "node --test 'src/**/*.test.ts'",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "astro": ">=4.0.0",
+    "vue": "^2.6.0 || ^3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "21.0.4",
+    "@types/node": "24.19.4",
+    "astro": "7.4.13",
+    "eslint": "10.16.0",
+    "neostandard": "0.14.1",
+    "typescript": "6.0.3",
+    "vue": "3.5.46",
+    "vue2": "npm:vue@2.7.16"
+  }
+}

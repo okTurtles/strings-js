@@ -1,0 +1,11 @@
+---
+import I18n, { loadTranslationTable } from '@okturtles/strings/astro'
+
+// No `[locale]` param here, so the middleware sets no `Astro.locals.locale`.
+await loadTranslationTable(Astro.currentLocale!)
+---
+<html lang={Astro.currentLocale}>
+  <body>
+    <p><I18n id="current-locale">Donate now</I18n></p>
+  </body>
+</html>

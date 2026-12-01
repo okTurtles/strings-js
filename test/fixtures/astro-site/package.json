@@ -1,0 +1,9 @@
+{
+  "name": "astro-site-fixture",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@okturtles/strings": "file:../../..",
+    "astro": "*"
+  }
+}

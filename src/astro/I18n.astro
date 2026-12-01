@@ -1,0 +1,24 @@
+---
+// The build copies this file to `dist/astro/`, where `../index.js` is the compiled core.
+import type { HTMLAttributes } from 'astro/types'
+import { useTranslation, type TranslationArgs } from '../index.js'
+
+interface Props extends HTMLAttributes<any> {
+  /** Element to render. Default: `span`. */
+  tag?: string
+  /** English text to translate instead of the slot text. The `strings` extractor does not read this prop. */
+  text?: string
+  /** Values for the `{name}` placeholders. */
+  args?: TranslationArgs
+  /** Language of the translation. Default: `Astro.locals.locale`, then `Astro.currentLocale`, then the language of `L`. */
+  locale?: string
+}
+
+const { tag, text, args, locale, class: className, ...rest } = Astro.props
+const L = useTranslation(locale ?? (Astro.locals as { locale?: string }).locale ?? Astro.currentLocale)
+const TagName = tag || 'span'
+const translated = L((text || await Astro.slots.render('default') || '').trim(), args)
+// Astro prints an empty `class` as a bare `class` attribute, like the groupincome.org component this one replaces.
+const classValue = className ?? ''
+---
+<TagName class={classValue} set:html={translated} {...rest}></TagName>
