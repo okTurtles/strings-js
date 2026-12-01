@@ -412,6 +412,13 @@ declare module '@okturtles/strings/vue2' { declare module.exports: any }
 
 Tested with Flow 0.154.
 
+## Real-world Examples
+
+- [Group Income website](https://groupincome.org): an Astro site.
+- [Group Income app](https://groupincome.app): a Vue 2 app.
+- Does your site or app use this library? Add it to this list with a
+  [pull request](https://github.com/okTurtles/strings-js/pulls).
+
 ## Development
 
 ```sh
