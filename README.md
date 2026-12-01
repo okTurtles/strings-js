@@ -1,4 +1,4 @@
-# @okturtles/strings
+# okTurtles Strings
 
 **Write your UI text right where it shows up. Translate it later in simple text files.**
 
